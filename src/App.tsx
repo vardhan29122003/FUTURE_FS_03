@@ -1,4 +1,5 @@
 import React from 'react';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Menu from './components/Menu';
@@ -24,6 +25,7 @@ function App() {
   } = useCart();
 
   return (
+    <ErrorBoundary>
     <div className="min-h-screen bg-white">
       <Header 
         cartItemCount={getTotalItems()} 
@@ -50,6 +52,7 @@ function App() {
       
       <ScrollToTop />
     </div>
+    </ErrorBoundary>
   );
 }
 
